@@ -1,0 +1,1177 @@
+:root{
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --ink:#1f2937;
+  --muted:#6b7280;
+  --ring:#c7d2fe;
+  --accent:#6d28d9;
+  --accent-2:#ec4899;
+  --danger:#ef4444;
+  --shadow:0 10px 30px rgba(16,24,40,.08);
+  --radius:18px;
+}
+
+/* === Notebook sizing knobs === */
+:root{
+  /* overall page size */
+  --nb-width: 1300px;   
+  --nb-min-h: 85vh;     /* page height */
+  /* inner page gutters */
+  --page-pad-x: 36px;   /* left/right padding */
+  --page-pad-y: 28px;   /* top/bottom padding */
+}
+
+/* The page/card */
+.editor{
+  max-width: var(--nb-width);
+  width: 100%;
+  min-height: var(--nb-min-h);
+  margin: 18px auto 60px;
+  padding: var(--page-pad-y) var(--page-pad-x);
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:16px;
+  box-shadow: var(--shadow);
+  outline:none;
+}
+
+/* For the ruled paper, this keeps text & lines aligned
+   while honoring the configurable padding above. */
+.editor.ruled{
+  /* paper line controls */
+  --rule: 28px;           /* distance between blue lines */
+  --offset: 10px;         /* vertical shift to meet the first line */
+  --margin-left: 56px;    /* classic red margin */
+  --line: rgba(54,100,180,.22);
+  --margin-color: rgba(239,68,68,.22);
+
+  line-height: var(--rule);
+
+ 
+  padding: calc(var(--offset) + var(--page-pad-y))
+           var(--page-pad-x)
+           var(--page-pad-y)
+           calc(var(--margin-left) + var(--page-pad-x));
+
+  background-image:
+    /* blue rules */
+    repeating-linear-gradient(to bottom,
+      transparent 0,
+      transparent calc(var(--rule) - 1px),
+      var(--line)  calc(var(--rule) - 1px),
+      var(--line)  var(--rule)
+    ),
+    /* red margin */
+    linear-gradient(to right,
+      transparent var(--margin-left),
+      var(--margin-color) var(--margin-left),
+      var(--margin-color) calc(var(--margin-left) + 1px),
+      transparent calc(var(--margin-left) + 1px)
+    ),
+    /* paper base */
+    linear-gradient(#fff,#fff);
+
+  background-position:
+    left var(--offset), left top, left top;
+  background-repeat: repeat, no-repeat, no-repeat;
+  background-size: auto, 100% 100%, 100% 100%;
+  background-attachment: local, local, local;
+}
+
+/* Keep all blocks on the baseline grid */
+.editor.ruled *{
+  line-height: var(--rule);
+  margin: 0;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font:16px/1.45 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  color:var(--ink);
+  background:var(--bg);
+}
+
+/* Topbars */
+.topbar{
+  display:flex;
+  gap:16px;
+  align-items:center;
+  padding:24px clamp(16px,4vw,40px);
+}
+.topbar h1{font-size:28px;margin:0 8px 0 0}
+.search{
+  margin-left:auto;
+  width:min(520px,48vw);
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid #e5e7eb;
+  background:#fff;
+}
+.section{padding:0 clamp(16px,4vw,40px) 60px}
+.section h2{font-size:18px;margin:8px 0 12px}
+.section-head{display:flex;justify-content:space-between;align-items:center}
+.link{background:none;border:0;color:var(--muted);cursor:pointer}
+.mt{margin-top:20px}
+
+/* Grid & cards */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+  gap:18px;
+}
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:12px 12px 14px;
+  display:flex;flex-direction:column;gap:10px;
+  cursor:pointer; border:1px solid #edf0f5;
+  transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+.card:hover{transform:translateY(-3px); box-shadow:0 16px 40px rgba(16,24,40,.12)}
+.nb-cover{
+  position:relative;
+  height:200px;border-radius:12px;overflow:hidden;border:1px solid #e5e7eb;
+  display:grid;place-items:center;
+}
+.nb-label{font-weight:600}
+.nb-sub{font-size:12px;color:var(--muted)}
+.add-card{
+  align-items:center;justify-content:center;gap:10px;
+}
+.add-card span{
+  display:grid;place-items:center;
+  width:64px;height:64px;border-radius:16px;
+  background:linear-gradient(135deg,#c7d2fe, #f5d0fe);
+  color:#1f2937;font-size:38px;line-height:1;border:1px solid #e5e7eb;
+}
+.add-card p{margin:0;color:var(--muted)}
+
+/* “Composition” label on cover */
+.compo{
+  position:absolute; top:14px; left:14px;
+  background:#fff; border:1px solid #e5e7eb; border-radius:8px;
+  padding:6px 10px; font-size:11px; font-weight:600; color:#111827;
+  box-shadow:0 4px 12px rgba(16,24,40,.06);
+}
+
+/* Modal */
+.modal{border:none; border-radius:18px; padding:0; box-shadow:var(--shadow)}
+.modal::backdrop{background:rgba(0,0,0,.25)}
+.modal-body{padding:20px 20px 16px; width:min(760px,92vw)}
+h3{margin:4px 0 12px}
+.field{display:flex; flex-direction:column; gap:8px; margin:12px 0}
+.field input[type="text"]{padding:12px;border:1px solid #e5e7eb;border-radius:12px}
+.covers{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.cover-option{display:block}
+.cover-option input{display:none}
+.cover{
+  border-radius:14px; height:140px; border:2px solid transparent; position:relative;
+}
+.cover-option input:checked + .cover{outline:3px solid var(--ring)}
+.modal-actions{display:flex; justify-content:flex-end; gap:10px; margin-top:14px}
+.btn{
+  padding:10px 14px; border-radius:12px; border:1px solid #e5e7eb; background:#fff; cursor:pointer;
+}
+.btn.ghost{background:#fff}
+.btn.danger{background:#fee2e2;border-color:#fecaca;color:#b91c1c}
+
+/* Notebook covers (all CSS so you don’t need image files) */
+.stripe{background:repeating-linear-gradient(90deg,transparent 0 10px,#0001 10px 11px)}
+.side-band::after{
+  content:""; position:absolute; inset:0 0 0 auto; width:12px; background:#c92a2a33;
+}
+
+/* Pink composition book */
+.cover-composition-pink{
+  /* white speckles on a pink base */
+  background:
+    radial-gradient(#fff 12%, transparent 13%)   0    0   /26px 26px,
+    radial-gradient(#fff 10%, transparent 11%)  13px  0   /26px 26px,
+    radial-gradient(#fff 10%, transparent 11%)   0   13px/26px 26px,
+    radial-gradient(#fff 14%, transparent 15%)  13px 13px/26px 26px,
+    #ffa0d1; /* pink base */
+  position: relative;
+  overflow: hidden; /* clip spine/label */
+}
+
+/* darker pink spine */
+.cover-composition-pink::before{
+  content:"";
+  position:absolute;
+  inset:0 auto 0 0;
+  width:12px;
+  background:#f6408c; /* deep pink */
+  box-shadow: inset -1px 0 0 rgba(255,255,255,.16);
+}
+
+/* tilted white label with soft pink ruled lines */
+.cover-composition-pink::after{
+  content:"";
+  position:absolute;
+  left:52%;
+  top:16px;
+  transform:translateX(-50%) rotate(-0deg);
+  width:70%;
+  height:68px;
+  border:2px solid #f6408c; /* label frame */
+  border-radius:16px 16px 28px 28px / 16px 16px 24px 24px;
+  background:
+    repeating-linear-gradient(to bottom, #ffe4e6 0 1px, transparent 1px 16px),
+    #fff;
+  box-shadow:0 6px 12px rgba(0,0,0,.12);
+}
+
+/* Lab */
+.cover-lab{
+  background:
+    radial-gradient(#111 1px, transparent 1px) 0 0/22px 22px,
+    radial-gradient(#111 1px, transparent 1px) 11px 11px/22px 22px,
+    #f4e9cf;
+  position:relative;
+}
+.cover-lab::before{content:""; position:absolute; inset:0; background:linear-gradient(0deg,#00000010,#00000000 30%);}
+
+/* Cover */
+.cover-bows{
+  background:
+    #c7f2cc;
+}
+
+/* Cover */
+.cover-hearts{
+  background:
+    #c7a0d2;
+}
+
+/* Cover */
+.cover-strawberries{
+  background:
+    #f08080;
+}
+
+/* Cover */
+.cover-mushrooms{
+  background:
+    #b7effb;
+}
+
+/* Cover */
+.cover-knit{
+  background:
+    #dc90a9;
+}
+
+/* On-grid notebook cover preview */
+.nb-cover .compo small{display:block;color:#6b7280;font-weight:500}
+
+/* Notes page */
+.note-body{display:flex; flex-direction:column; min-height:100%}
+.note-topbar{
+  display:flex; align-items:center; gap:12px; justify-content:space-between;
+  padding:14px clamp(12px,4vw,28px); background:#fff; border-bottom:1px solid #e5e7eb; position:sticky; top:0; z-index:2;
+}
+.note-title-wrap{display:flex; align-items:center; gap:12px; flex:1; max-width:820px; margin-inline:auto}
+.note-title{
+  flex:1; font-size:18px; padding:10px 12px; border-radius:10px; border:1px solid #e5e7eb;
+}
+.save-badge{
+  font-size:12px; color:#059669; background:#ecfdf5; border:1px solid #bbf7d0; padding:6px 8px; border-radius:999px;
+  transform:translateY(1px);
+}
+.editor-wrap{flex:1; display:grid}
+
+
+/* EXTRA DEFINE FOR NOTEBOOK SIZE!! DELETE ME LATER?
+.editor{
+  max-width:900px; width:100%; margin:18px auto 60px; background:#fff; border:1px solid #e5e7eb;
+  border-radius:16px; min-height:65vh; padding:22px; box-shadow:var(--shadow); outline:none;
+} */
+
+
+.editor:focus{box-shadow:0 0 0 3px var(--ring)}
+
+/* Notebook card shape */
+.card.notebook {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.card.notebook .nb-cover {
+  width: 140px;
+  height: 190px; /* taller to look like a notebook */
+  border-radius: 12px;
+  border: 2px solid #e5e7eb;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.card.notebook .nb-label {
+  font-weight: 600;
+  font-size: 15px;
+  text-align: center;
+  margin-top: 6px;
+}
+
+.card.notebook .nb-sub {
+  display: none; /* hide the date to match your screenshot */
+}
+
+/* Add card styled like notebook */
+.card.add-card {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.card.add-card .nb-cover {
+  width: 140px;
+  height: 190px;
+  border-radius: 12px;
+  border: 2px dashed #d1d5db;
+  background: #fafafa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  color: #9ca3af;
+  transition: background 0.2s, color 0.2s;
+}
+
+.card.add-card:hover .nb-cover {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.card.add-card .nb-label {
+  font-weight: 500;
+  font-size: 15px;
+  color: #6b7280;
+  text-align: center;
+}
+
+/* Cover thumbs in the chooser */
+.covers{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.cover-option{display:block;cursor:pointer}
+.cover-option input{display:none}
+.cover{
+  border-radius:14px;height:140px;border:2px solid transparent;position:relative;
+}
+.cover-option input:checked + .cover{outline:3px solid var(--ring)}
+
+/* Image-based cover (uses background-image) */
+.cover-img{
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+
+/* Notebook grid thumbs */
+.card.notebook .nb-cover{width:140px;height:190px;border-radius:12px;border:2px solid #e5e7eb;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.card.add-card .nb-cover{width:140px;height:190px;border-radius:12px;border:2px dashed #d1d5db;background:#fafafa;display:flex;align-items:center;justify-content:center;font-size:48px;color:#9ca3af}
+
+/* NEW: Gingham */
+.cover-gingham{
+  background:
+    linear-gradient(45deg, #fce7f3 25%, transparent 25%) -10px 0/20px 20px,
+    linear-gradient(-45deg, #fce7f3 25%, transparent 25%) -10px 0/20px 20px,
+    linear-gradient(45deg, transparent 75%, #fce7f3 75%) -10px 0/20px 20px,
+    linear-gradient(-45deg, transparent 75%, #fce7f3 75%) -10px 0/20px 20px,
+    #ffe7f2;
+}
+
+
+.modal-body {
+  position: relative;
+}
+
+/* Classic black–white "composition book" */
+.cover-composition{
+  /* speckled marble using layered radial gradients */
+  background:
+    radial-gradient(#fff 12%, transparent 13%)   0    0   /26px 26px,
+    radial-gradient(#fff 10%, transparent 11%)  13px  0   /26px 26px,
+    radial-gradient(#fff 10%, transparent 11%)   0   13px/26px 26px,
+    radial-gradient(#fff 14%, transparent 15%)  13px 13px/26px 26px,
+    #111; /* base black */
+  position: relative;
+  overflow: hidden; /* keep spine/label clipped */
+}
+
+/* left black fabric spine */
+.cover-composition::before{
+  content:"";
+  position:absolute;
+  inset:0 auto 0 0;     /* left edge */
+  width:12px;           /* spine width */
+  background:#0b0b0b;
+  box-shadow: inset -1px 0 0 rgba(255,255,255,.08);
+
+}
+
+/* optional white label with faint ruled lines */
+.cover-composition::after{
+  content:"";
+  position:absolute;
+  left:52%;
+  top:16px;
+  transform:translateX(-50%) rotate(-0deg);
+  width:70%;
+  height:68px;
+  border:2px solid #1f2937;
+  border-radius:16px 16px 28px 28px / 16px 16px 24px 24px;
+  background:
+    /* ruled lines */
+    repeating-linear-gradient(to bottom, #e5e7eb 0 1px, transparent 1px 16px),
+    #fff;
+  box-shadow:0 6px 12px rgba(0,0,0,.12);
+}
+
+/* If you prefer real text in the label, keep/use your .compo element: */
+.nb-cover .compo{
+  position:absolute; top:14px; left:50%; transform:translateX(-50%) rotate(-2deg);
+  background:#fff; border:2px solid #1f2937; border-radius:16px 16px 28px 28px / 16px 16px 24px 24px;
+  padding:6px 10px; font-size:11px; font-weight:800; color:#111827;
+  text-align:center; min-width:66%;
+  box-shadow:0 6px 12px rgba(0,0,0,.12);
+}
+.nb-cover .compo small{display:block; font-weight:600; color:#6b7280}
+
+/* X Close button for notebook creation */
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: none;
+  background: none;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  color: #6b7280;
+  transition: color 0.2s;
+}
+
+.modal-close:hover {
+  color: #111827;
+}
+
+/* Open, lined notebook look for the editor */
+.editor.notebook{
+  position: relative;
+  background: none;                   /* we draw pages with pseudo elements */
+  line-height: 28px;                  /* keep this in sync with the ruling step */
+  font-size: 16px;
+  padding: 28px 72px;                 /* top/btm, left/right margins inside pages */
+  max-width: 940px;
+  width: 100%;
+}
+
+/* center seam shadow on the editor itself */
+.editor.notebook{
+  /* soft center gutter shadow */
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.10), rgba(0,0,0,0)) 50% 0/22px 100% no-repeat;
+}
+
+
+/* keep typed content above pages */
+.editor.notebook{ z-index:1; }
+.editor.notebook *{ position:relative; z-index:1; }
+
+/* optional: make the text sit visually “on the lines” */
+.editor.notebook p,
+.editor.notebook div,
+.editor.notebook span{
+  line-height: 28px;
+}
+
+/* optional: nicer caret & selection on paper */
+.editor.notebook::selection{ background:#dbebff; }
+.editor.notebook *::selection{ background:#dbebff; }
+
+/* Ruled notebook lines (single page) */
+.editor.ruled{
+  /* tune these to taste */
+  --rule: 28px;                  /* distance between lines */
+  --line: rgba(54,100,180,.22);  /* blue line color */
+  --offset: 10px;                /* vertical offset so first line sits nicely */
+
+  line-height: var(--rule);      /* text sits on the lines */
+  background:
+    /* horizontal ruling */
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--rule) - 1px),
+      var(--line) calc(var(--rule) - 1px),
+      var(--line) var(--rule)
+    ),
+    #fff;                        /* paper base (keeps your card look) */
+  background-position: 0 var(--offset);
+  background-attachment: local;  /* lines scroll with content */
+}
+
+/* If your content includes nested blocks, keep them on the same rhythm */
+.editor.ruled p,
+.editor.ruled div,
+.editor.ruled li{ line-height: var(--rule); }
+
+/* OPTIONAL: classic red margin line ~56px from the left  */
+
+.editor.ruled{
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--rule) - 1px),
+      var(--line) calc(var(--rule) - 1px),
+      var(--line) var(--rule)
+    ),
+    linear-gradient(to right, transparent 56px, rgba(239,68,68,.22) 56px, rgba(239,68,68,.22) 57px, transparent 57px),
+    #fff;
+}
+
+/* Adjusting the text and the ruled notebook lines to lineup by default! */
+.editor.ruled{
+  /* Tune these three variables */
+  --rule: 28px;                  /* distance between blue lines */
+  --offset: 10px;                /* vertical shift so first line matches the first rule */
+  --margin-left: 56px;           /* classic red margin from the left edge */
+  --line: rgba(54,100,180,.22);  /* blue line color */
+  --margin-color: rgba(239,68,68,.22);
+
+  /* Make text boxes the same height as the rule spacing */
+  line-height: var(--rule);
+
+  /* Pad so the first baseline sits on the first line */
+  padding: calc(var(--offset) + 12px) 22px 22px calc(var(--margin-left) + 22px);
+
+  /* Draw: blue rules + red margin + paper */
+  background-image:
+    /* blue horizontal rules */
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--rule) - 1px),
+      var(--line) calc(var(--rule) - 1px),
+      var(--line) var(--rule)
+    ),
+    /* red vertical margin line */
+    linear-gradient(
+      to right,
+      transparent var(--margin-left),
+      var(--margin-color) var(--margin-left),
+      var(--margin-color) calc(var(--margin-left) + 1px),
+      transparent calc(var(--margin-left) + 1px)
+    ),
+    /* paper base */
+    linear-gradient(#fff,#fff);
+  /* align the blue rules down by --offset; others stick to the top */
+  background-position:
+    left var(--offset),
+    left top,
+    left top;
+  background-repeat: repeat, no-repeat, no-repeat;
+  background-size: auto, 100% 100%, 100% 100%;
+  background-attachment: local, local, local; /* lines scroll with content */
+}
+
+/* Keep all block elements on the same rhythm; remove margins that break alignment */
+.editor.ruled *{
+  line-height: var(--rule);
+  margin: 0;              /* kill default <p> margins */
+}
+
+/* This hard sets the text to sit within the page lines! Looks much nicer in my opinion!
+aka list indent without breaking the grid */
+.editor.ruled ul,
+.editor.ruled ol{ padding-left: 1.2em; }
+
+.editor.ruled{
+  --rule: 28px;
+  --rule-offset: 10px;   /* moves the blue lines */
+  --text-offset: 12px;   /* moves the text block */
+
+  line-height: var(--rule);
+  padding: calc(var(--text-offset)) 22px 22px calc(var(--margin-left) + 22px);
+  background-position:
+    left var(--rule-offset),
+    left top,
+    left top;
+}
+
+/* Toolbar */
+.note-toolbar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:10px;
+  padding:6px 8px;
+  box-shadow:var(--shadow);
+}
+
+.tool-btn{
+  border:1px solid #e5e7eb;
+  background:#fff;
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer;
+  font-size:14px;
+}
+.tool-btn strong{font-weight:800}
+.tool-btn em{font-style:italic}
+
+.tool-btn:hover{background:#f9fafb}
+.tool-btn.active{outline:2px solid var(--ring)}
+
+.tool-select{
+  border:1px solid #e5e7eb;
+  border-radius:8px;
+  padding:6px 8px;
+  background:#fff;
+  font-size:14px;
+}
+
+.tool-select-font { min-width: 160px; }
+
+.tool-btn[disabled]{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.tool-color{
+  width: 32px; height: 32px;
+  border:1px solid #e5e7eb; border-radius:8px; padding:0;
+  background:#fff; cursor:pointer;
+}
+/* keep the button rectangle */
+.tool-color{
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;   /* button shape stays rounded-rect */
+  background: #fff;
+  cursor: pointer;
+}
+
+/* Chromium/Safari: make the inner swatch a circle */
+.tool-color::-webkit-color-swatch-wrapper{
+  padding: 4px;          /* space around the circle */
+  border-radius: 999px;  /* wrapper rounded so corners don't show */
+}
+.tool-color::-webkit-color-swatch{
+  border: none;
+  border-radius: 999px;  /* the swatch becomes a circle */
+}
+
+/* Firefox: circle the swatch */
+.tool-color::-moz-color-swatch{
+  border: none;
+  border-radius: 999px;
+  /* optional spacing “ring” effect in FF: */
+  box-shadow: 0 0 0 4px #fff inset;
+}
+
+/* Kebab (three-dots) on notebook cards */
+.card.notebook { position: relative; }
+.kebab-btn{
+  position:absolute; top:-6px; right:-6px;
+  width:28px; height:28px; border-radius:999px;
+  border:1px solid #e5e7eb; background:#fff; box-shadow:var(--shadow);
+  display:grid; place-items:center; cursor:pointer; font-size:16px; color:#6b7280;
+}
+.kebab-btn:hover{ background:#f9fafb; }
+
+/* Small pop menu */
+.card-menu{
+  position:absolute; right:0; top:28px; min-width:140px;
+  background:#fff; border:1px solid #e5e7eb; border-radius:10px; box-shadow:var(--shadow);
+  padding:6px; display:none; z-index:3;
+}
+.card-menu.open{ display:block; }
+.card-menu button{
+  width:100%; text-align:left; background:#fff; border:0; padding:8px 10px; border-radius:8px; cursor:pointer;
+}
+.card-menu button:hover{ background:#f3f4f6; }
+.card-menu .danger{ color:#b91c1c; }
+
+/* Trash cards */
+.card.trash .nb-cover{ filter: grayscale(.15) opacity(.9); }
+.trash-meta{ font-size:12px; color:var(--muted); }
+.trash-actions{ display:flex; gap:8px; }
+.trash-actions .btn{ padding:6px 10px; border-radius:8px; }
+.trash-actions .btn.danger{ background:#fee2e2; border-color:#fecaca; color:#b91c1c; }
+
+/* Further tweaking to perfect the spine adjustment in the notebook creation menu,
+without this - the spines sit too far off to the right. */
+#createModal .cover-composition::before{
+  top:-3px;          /* up */
+  left:-6px;         /* left */
+  bottom:-3px;       /* keep full height so it doesn't clip */
+  width:14px;        /* compensate for the left shift (was 12px) */
+}
+
+#createModal .cover-composition-pink::before{
+  top:-3px;
+  left:-6px;
+  bottom:-3px;
+  width:14px;
+}
+
+/* Paper picker grid */
+.papers{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
+  gap:12px;
+}
+.paper-option{ display:block; cursor:pointer; }
+.paper-option input{ display:none; }
+
+/* Small preview tiles */
+.paper-thumb{
+  height:90px;
+  border-radius:14px;
+  border:2px solid transparent;
+  background:#fff;
+  position:relative;
+  box-shadow:0 1px 0 rgba(0,0,0,.03) inset;
+}
+.paper-option input:checked + .paper-thumb{
+  outline:3px solid var(--ring);
+}
+
+/* Preview: Lined */
+.paper-thumb.paper-lined{
+  --rule: 28px;
+  --line: rgba(54,100,180,.22);
+  --offset: 8px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--rule) - 1px),
+      var(--line) calc(var(--rule) - 1px),
+      var(--line) var(--rule)
+    ),
+    #fff;
+  background-position: 0 var(--offset);
+}
+
+/* Preview: Graph */
+.paper-thumb.paper-graph{
+  --grid: 24px;
+  --grid-line: rgba(54,100,180,.18);
+  background:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px) 0 0/var(--grid) var(--grid),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px) 0 0/var(--grid) var(--grid),
+    #fff;
+}
+
+/* Preview: Bullet (dot grid) */
+.paper-thumb.paper-dot{
+  --grid: 24px;
+  --dot: rgba(17,24,39,.22);
+  background:
+    radial-gradient(circle, var(--dot) 1px, transparent 2px) 0 0/var(--grid) var(--grid),
+    #fff;
+}
+
+/* ============ Editor paper types ============ */
+/* Keep your base .editor styles; we add paper classes below */
+
+/* Lined (your current design, moved under a class) */
+.editor.paper-lined{
+  --rule: 28px;
+  --offset: 10px;
+  --margin-left: 56px;
+  --line: rgba(54,100,180,.22);
+  --margin-color: rgba(239,68,68,.22);
+
+  line-height: var(--rule);
+  padding: calc(var(--offset) + 12px) 22px 22px calc(var(--margin-left) + 22px);
+
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--rule) - 1px),
+      var(--line) calc(var(--rule) - 1px),
+      var(--line) var(--rule)
+    ),
+    linear-gradient(
+      to right,
+      transparent var(--margin-left),
+      var(--margin-color) var(--margin-left),
+      var(--margin-color) calc(var(--margin-left) + 1px),
+      transparent calc(var(--margin-left) + 1px)
+    ),
+    linear-gradient(#fff,#fff);
+  background-position:
+    left var(--offset),
+    left top,
+    left top;
+  background-repeat: repeat, no-repeat, no-repeat;
+  background-size: auto, 100% 100%, 100% 100%;
+  background-attachment: local, local, local;
+}
+.editor.paper-lined *{ line-height: var(--rule); margin:0; }
+.editor.paper-lined ul,
+.editor.paper-lined ol{ padding-left:1.2em; }
+
+/* Graph */
+.editor.paper-graph{
+  --grid: 24px;
+  --grid-line: rgba(54,100,180,.18);
+  line-height: var(--grid);
+  padding: 16px 22px 22px 22px;
+  background:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px) 0 0/var(--grid) var(--grid),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px) 0 0/var(--grid) var(--grid),
+    #fff;
+  background-attachment: local;
+}
+.editor.paper-graph *{ line-height: var(--grid); margin:0; }
+
+/* Bullet (dot grid) */
+.editor.paper-dot{
+  --grid: 24px;
+  --dot: rgba(17,24,39,.22);
+  line-height: var(--grid);
+  padding: 16px 22px 22px 22px;
+  background:
+    radial-gradient(circle, var(--dot) 1.2px, transparent 2px) 0 0/var(--grid) var(--grid),
+    #fff;
+  background-attachment: local;
+}
+.editor.paper-dot *{ line-height: var(--grid); margin:0; }
+
+.section-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding: 30px;
+
+}
+
+a.link,
+a.link:link,
+a.link:visited {
+  text-decoration: none;
+}
+
+.link{
+  background:none;
+  border:0;
+  color:var(--muted);
+  cursor:pointer;
+  text-decoration:none; /* ← add this */
+}
+.link:hover{ color: var(--ink); }
+
+/* the share menu layout in notebook.html */
+
+.share-wrap{ position:relative; }
+.share-menu{
+  position:absolute; right:0; top:calc(100% + 6px);
+  min-width:180px; padding:6px;
+  background:#fff; border:1px solid #e5e7eb; border-radius:10px;
+  box-shadow:var(--shadow); display:none; z-index:5;
+}
+.share-menu.open{ display:block; }
+.share-item{
+  width:100%; text-align:left; background:#fff; border:0;
+  padding:8px 10px; border-radius:8px; cursor:pointer; font:inherit;
+}
+.share-item:hover{ background:#f3f4f6; }
+
+/* screen-reader helper */
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+}
+ 
+/* this ensures the white background for the jpg/png export functions, so everything looks right!*/
+.editor { background-color:#fff; } /* you already have a white card; this is just explicit */
+
+/*new rule for grid layout in notebook page*/
+/* Centered 3-column header */
+
+
+.note-center{
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.note-right{
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Share popover (keep if you already have similar) */
+.share-wrap{ position:relative; }
+.share-menu{
+  position:absolute; top:42px; right:0;
+  background:#fff; border:1px solid #e5e7eb; border-radius:10px;
+  box-shadow: var(--shadow); padding:6px; display:none; min-width:160px;
+}
+.share-menu.open{ display:block; }
+.share-item{
+  width:100%; text-align:left; background:#fff; border:0;
+  padding:8px 10px; border-radius:8px; cursor:pointer;
+}
+.share-item:hover{ background:#f3f4f6; }
+
+/*recenter the editior*/
+.editor-wrap{
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* EXTRA DEFINITION FOR CANVAS SIZE! DELETE ME LATER COFFEE
+
+  width: 100%;
+  margin: 24px;
+}
+  */
+
+/* Make anchor-buttons look like buttons (no underline), as the browsers defualt kept adding an underline! */
+a.btn { 
+  text-decoration: none; 
+  color: inherit;                /* keep same text color as buttons */
+  display: inline-flex;          /* optional: aligns icon/text nicely */
+  align-items: center;           /* optional */
+}
+a.btn:hover,
+a.btn:focus,
+a.btn:active,
+a.btn:visited { 
+  text-decoration: none; 
+}
+
+/* === Global padding, to space the page elements properly(without the page looks a little crammed* === */
+:root{
+  /* specifically adds space for all of the page elements */
+  --edge-pad-x: clamp(14px, 3vw, 48px);  /* left/right */
+  --edge-pad-t: clamp(6px, 1.5vw, 14px);  /* top */
+  --edge-pad-b: clamp(12px, 2vw, 30px);  /* bottom */
+}
+
+/* push the whole page in from the viewport edges */
+body{
+  padding-left:  var(--edge-pad-x);
+  padding-right: var(--edge-pad-x);
+  padding-top:   var(--edge-pad-t);
+  padding-bottom:var(--edge-pad-b);
+}
+
+/* prevent double-padding where you already set side padding */
+.topbar,
+.section,
+.note-topbar{
+  padding-left:  0 !important;
+  padding-right: 0 !important;
+}
+
+/* keep your editor area centered with some vertical air */
+.editor-wrap{ padding: 24px 0 80px; }
+
+/* ========== Compact toolbar (Notebook) ========== */
+.note-topbar {
+  padding: 6px 12px;            /* less top/bottom padding */
+}
+
+.note-center {
+  display: flex;
+  align-items: center;
+  gap: 6px;                     /* tighter gaps between controls */
+}
+
+/* Buttons, selects, and color inputs all the same height */
+.note-center .tool-btn,
+.note-center .tool-select,
+.note-center .tool-color {
+  height: 32px;                 /* was larger; reduce */
+  line-height: 32px;
+}
+
+/* Buttons */
+.tool-btn {
+  padding: 0 8px;               /* narrower */
+  font-size: 13px;              /* smaller type */
+  border-radius: 8px;           /* slightly tighter corners */
+}
+
+/* Selects (font size + font family) */
+.tool-select {
+  padding: 0 8px;
+  font-size: 13px;
+  border-radius: 8px;
+  min-width: 0;                 /* prevents oversized selects */
+}
+
+/* Color inputs: keep the control square but make the swatch circular */
+.tool-color {
+  width: 32px;                  /* match the 32px height */
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 8px;           /* optional, just to match other controls */
+}
+
+/* Make the visible color swatch a circle inside the input */
+.tool-color::-webkit-color-swatch-wrapper { padding: 0; border-radius: 50%; }
+.tool-color::-webkit-color-swatch { border: none; border-radius: 50%; }
+.tool-color::-moz-color-swatch { border: none; border-radius: 50%; }
+
+/* Save badge smaller */
+.save-badge {
+  font-size: 12px;
+  padding: 2px 6px;
+}
+
+/* Optional: smaller icons in the share button */
+.note-right svg { width: 16px; height: 16px; }
+
+/* If you kept a .note-toolbar wrapper in older markup, also shrink it */
+.note-toolbar { gap: 6px; }
+
+/* ----------------------------
+   Compact, centered toolbar bar in the notebook screen (without this,
+   the toolbar gets slightly clipped on either side.
+   ---------------------------- */
+.note-topbar {
+  position: relative;
+  display: flex;
+  justify-content: center;     /* center the middle group */
+  align-items: center;         /* vertically center everything */
+  width: min(100% - 48px, 920px); /* <-- control bar width here */
+  margin: 16px auto;           /* center the bar horizontally */
+  padding: 8px 14px;           /* light vertical/horizontal padding */
+  border-radius: 14px;         /* optional: rounded bar */
+  /* keep your existing background/shadow colors from earlier */
+}
+
+/* Make the center group hug its contents */
+.note-topbar .note-center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;              /* don't stretch */
+}
+
+/* Pin left/right controls so center stays truly centered */
+.note-topbar > .btn.ghost {    /* your “← Home” link */
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.note-topbar .note-right {     /* Share/Delete block */
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* (Optional) Slightly smaller controls so the bar feels lighter */
+.note-topbar .tool-btn,
+.note-topbar .tool-select,
+.note-topbar .tool-color,
+.note-topbar .btn,
+.note-topbar #saveBadge {
+  height: 32px;
+  font-size: 13px;
+}
+
+/* Keep the color swatch circular inside the color input */
+.tool-color { width: 30px; padding: 0; background: transparent; border: none; }
+.tool-color::-webkit-color-swatch-wrapper { padding: 0; border-radius: 50%; }
+.tool-color::-webkit-color-swatch { border: none; border-radius: 50%; }
+.tool-color::-moz-color-swatch { border: none; border-radius: 50%; }
+
+/* Base editor */
+.editor {
+  /* your existing width, font, etc */
+  line-height: var(--rule, 28px);
+}
+
+/* Keep every child on the same vertical rhythm */
+.editor * {
+  line-height: inherit !important;
+  margin: 0;                 /* avoid extra gaps from <p> or <div> */
+}
+
+/* Lined paper */
+.editor.paper-lined {
+  --rule: 28px;                     /* line spacing (match your desired row height) */
+  --line-color: rgba(0,0,0,.12);    /* tweak */
+  --baseline-nudge: 4px;            /* tiny visual nudge so text sits nicely on the line */
+
+  /* the grid */
+  background-image:
+    linear-gradient(
+      to bottom,
+      transparent calc(var(--rule) - 1px),
+      var(--line-color) calc(var(--rule) - 1px)
+    );
+  background-size: 100% var(--rule);
+
+  /* Start stripes at the content edge so the first line is usable */
+  background-origin: content-box;
+
+  /* Fine adjust (we'll update this from JS too) */
+  background-position: left var(--baseline-nudge);
+}
+
+/* If you use graph / dot papers, keep their pitch = var(--rule) too */
+.editor.paper-graph {
+  --rule: 28px;
+  --grid-color: rgba(0,0,0,.08);
+  background-image:
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px);
+  background-size: var(--rule) var(--rule), var(--rule) var(--rule);
+  background-origin: content-box;
+  background-position: left var(--baseline-nudge);
+}
+
+.editor.paper-dot {
+  --rule: 28px;
+  --dot-color: rgba(0,0,0,.12);
+  background-image:
+    radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: var(--rule) var(--rule);
+  background-origin: content-box;
+  background-position: left var(--baseline-nudge);
+}

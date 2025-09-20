@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign in — Notes</title>
+  <link rel="stylesheet" href="styles.css" />
+  <header class="brand">
+  <h1 class="brand-title">Notely</h1>
+  <p class="brand-tag">Note taking, made simple.</p>
+</header>
+
+  <style>
+    .auth-wrap { max-width: 380px; margin: 10vh auto; padding: 24px; border-radius: 12px; background: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+    .auth-wrap h1 { margin: 0 0 12px; font-size: 22px; }
+    .auth-wrap label { display:block; margin:12px 0 6px; font-weight:600; font-size:14px; }
+    .auth-wrap input { width:100%; padding:10px 12px; border:1px solid #e5e7eb; border-radius:8px; font-size:15px; }
+    .auth-wrap .btn { width:100%; margin-top:16px; padding:10px 14px; border-radius:10px; border:0; background:#111827; color:#fff; font-weight:600; cursor:pointer; }
+    .auth-wrap .alt { margin-top:12px; font-size:14px; text-align:center; color:#6b7280; }
+    .auth-wrap .alt button { background:none; border:0; color:#111827; font-weight:600; cursor:pointer; }
+    .auth-error { color:#b91c1c; margin-top:10px; min-height:18px; font-size:14px; }
+    .hidden { display:none; }
+    .brand { text-align:center; margin: 6vh 0 0; }
+   .brand-title { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+   .brand-tag { color:#6b7280; margin: 4px 0 0; font-size: 14px; }
+
+  </style>
+
+</head>
+<body>
+  <div class="auth-wrap">
+    <h1 id="authTitle">Log in</h1>
+
+<input type="text"     style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"
+       aria-hidden="true" tabindex="-1" autocomplete="username">
+<input type="password" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"
+       aria-hidden="true" tabindex="-1" autocomplete="current-password">
+
+<form id="authForm"
+      autocapitalize="off"
+      autocomplete="off"
+      novalidate
+      action="javascript:void(0)">
+  <!-- Name only shown in register mode -->
+  <div id="nameRow" class="hidden">
+    <label for="authName">Name</label>
+    <input id="authName" name="full_name" type="text" autocomplete="name" />
+  </div>
+
+  <label for="authEmail">Email</label>
+  <input id="authEmail" name="login_email" type="email" inputmode="email"
+         autocomplete="username" spellcheck="false" required />
+
+  <label for="authPassword">Password</label>
+  <input id="authPassword" name="login_pass" type="password"
+         autocomplete="current-password" minlength="6" required />
+
+  <button class="btn" id="authSubmit" type="button">Log in</button>
+
+  <div class="alt">
+    <span id="altText">New here?</span>
+    <button type="button" id="authToggle">Create an account</button>
+  </div>
+
+  <div id="authError" class="auth-error"></div>
+</form>
+
+      <div id="authError" class="auth-error"></div>
+    </form>
+  </div>
+</body>
+<!-- Connection to the JS + the API server -->
+  <script>window.__API_BASE__ = "http://localhost:5500/api";</script>
+  <script src="login.js" defer></script>
+</html>

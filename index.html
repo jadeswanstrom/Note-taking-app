@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Notebooks</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="topbar">
+  <h1>My Notebooks</h1>
+  <input id="searchInput" class="search" type="search" placeholder="Search notebooks…" />
+  <button id="logoutBtn" class="link" aria-label="Log out">Log out</button>
+</header>
+
+  
+  <div class="section-head">
+    <h2>Recently Opened</h2>
+    <div class="section-actions">
+      <button class="link" id="clearRecentBtn">Clear</button>
+      <a class="link" href="trash.html" id="openTrashBtn">Trash</a>
+    </div>
+  </div>
+
+  <div id="recentGrid" class="grid"></div>
+
+  <h2 class="mt">All Notebooks</h2>
+  <div id="grid" class="grid">
+    <!-- “Add new“ card -->
+    <button id="addCard" class="card add-card" aria-label="Add new notebook">
+      <div class="nb-cover">+</div>
+      <div class="nb-label">New Notebook</div>
+    </button>
+  </div>
+
+  <!-- Create Notebook Modal (SINGLE INSTANCE ONLY) -->
+  <dialog id="createModal" class="modal">
+    <form method="dialog" class="modal-body" id="createForm">
+      <!-- Close (X) button -->
+      <button type="button" class="modal-close" aria-label="Close">&times;</button>
+      <h3>Create Notebook</h3>
+
+      <label class="field">
+        <span>Notebook title</span>
+        <input required id="nbTitle" type="text" maxlength="60" placeholder="e.g. Chemistry 101" />
+      </label>
+
+      <div class="field">
+        <span>Choose a cover</span>
+        <!-- dynamic container ONLY (JS will render options here) -->
+        <div id="coversContainer" class="covers"></div>
+      </div>
+
+      <div class="field">
+        <span>Choose a paper type</span>
+        <!-- dynamic container ONLY (JS will render options here) -->
+        <div id="paperContainer" class="papers"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn ghost" value="cancel">Cancel</button>
+        <button class="btn" id="createBtn" value="default">Create</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+  (function(){
+    const btn = document.getElementById("logoutBtn");
+    if (!btn) return;
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      try { localStorage.removeItem("noteapp_token"); } catch {}
+      location.replace("login.html");
+    });
+  })();
+</script>
+
+  <!-- libs -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" referrerpolicy="no-referrer"></script>
+
+</body>
+<!-- Connection to the JS + the API server -->
+<script>
+  window.__API_BASE__ = "http://127.0.0.1:5500/api";
+</script>
+<script src="app.js" defer></script>
+</html>
